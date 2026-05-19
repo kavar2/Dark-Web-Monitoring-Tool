@@ -1,0 +1,80 @@
+# Dark Web Monitoring Tool (Demo Version)
+# Single-file Python project
+
+# Sample leaked database (simulated)
+breach_database = {
+    "john@gmail.com": {
+        "breaches": ["Facebook Leak", "LinkedIn Leak"],
+        "risk": "High"
+    },
+
+    "alex@yahoo.com": {
+        "breaches": ["Twitter Leak"],
+        "risk": "Medium"
+    },
+
+    "test123@gmail.com": {
+        "breaches": ["Gaming Site Leak", "E-commerce Leak"],
+        "risk": "High"
+    },
+
+    "student@gmail.com": {
+        "breaches": ["Education Portal Leak"],
+        "risk": "Low"
+    }
+}
+
+
+# Function to monitor email
+def check_breach(email):
+
+    print("\nChecking dark web exposure...")
+    print("-" * 40)
+
+    if email in breach_database:
+
+        data = breach_database[email]
+
+        print("Email Found in Breach Database")
+        print("Email:", email)
+
+        print("\nBreaches Detected:")
+
+        for breach in data["breaches"]:
+            print("•", breach)
+
+        print("\nRisk Level:", data["risk"])
+
+        print("\nSecurity Recommendations:")
+        print("1. Change your password")
+        print("2. Enable two-factor authentication")
+        print("3. Avoid password reuse")
+
+    else:
+
+        print("No breach found for:", email)
+        print("Risk Level: Safe")
+
+
+# Main menu
+while True:
+
+    print("\n===== Dark Web Monitoring Tool =====")
+    print("1. Check Email")
+    print("2. Exit")
+
+    choice = input("\nEnter choice: ")
+
+    if choice == "1":
+
+        email = input("\nEnter email address: ").lower()
+        check_breach(email)
+
+    elif choice == "2":
+
+        print("\nProgram Closed")
+        break
+
+    else:
+
+        print("\nInvalid Choice")
